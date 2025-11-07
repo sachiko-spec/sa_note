@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Poetry操作手順一覧</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 20px;
+        }
+        table {
+            width: 95%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        caption {
+            caption-side: top;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        td code {
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>Poetry操作手順一覧（Windows / macOS / Linux対応）</caption>
+        <thead>
+            <tr>
+                <th>ステップ</th>
+                <th>目的</th>
+                <th>コマンド／操作</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Poetryをインストール（Windows）</td>
+                <td><code>(Invoke-WebRequest -Uri https://install.python-poetry.org -UseBasicParsing).Content | python -</code></td>
+                <td>PowerShellでPoetryをインストールします。</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>パスを通す（Windows）</td>
+                <td><code>$env:Path += ";$env:APPDATA\Python\Scripts"</code></td>
+                <td>インストール後にPoetryを実行できるように環境変数を設定します。</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Poetryをインストール（macOS / Linux）</td>
+                <td><code>curl -sSL https://install.python-poetry.org | python3 -</code></td>
+                <td>macOSやLinuxでのインストールコマンドです。</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>インストール確認</td>
+                <td><code>poetry --version</code></td>
+                <td>Poetryが正しくインストールされているか確認します。</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>新規プロジェクトを作成</td>
+                <td><code>poetry new my_project</code></td>
+                <td>新しいPythonプロジェクトと環境を自動で作成します。</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>プロジェクトフォルダへ移動</td>
+                <td><code>cd my_project</code></td>
+                <td>作成したプロジェクトフォルダに移動します。</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>既存フォルダに導入</td>
+                <td><code>poetry init</code></td>
+                <td>既にあるフォルダにPoetry環境を追加します。質問に答えて設定します。</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>仮想環境を作成・パッケージをインストール</td>
+                <td><code>poetry install</code></td>
+                <td>pyproject.toml に基づいて依存パッケージをインストールします。</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>仮想環境に入る</td>
+                <td><code>poetry shell</code></td>
+                <td>Poetryが管理する仮想環境に入ります。</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>仮想環境の情報確認</td>
+                <td><code>poetry env info</code></td>
+                <td>仮想環境の場所などを確認します。</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>パッケージを追加</td>
+                <td><code>poetry add pandas</code></td>
+                <td>例：pandasなど必要なライブラリをインストールします。</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>特定バージョンの追加</td>
+                <td><code>poetry add requests@^2.31</code></td>
+                <td>バージョンを指定して追加します。</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>仮想環境の削除</td>
+                <td><code>poetry env remove python</code></td>
+                <td>仮想環境を削除（再作成したいときに使用）。</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>VS Codeで開く</td>
+                <td><code>code .</code></td>
+                <td>VS Codeでプロジェクトを開きます。</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>VS Codeで環境を選択</td>
+                <td>右下の「Pythonインタープリタ選択」→ Poetry環境を選択</td>
+                <td>Poetry環境をエディタに反映します。</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

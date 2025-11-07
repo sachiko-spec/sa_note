@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Poetryのメリット・デメリット</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 20px;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        caption {
+            caption-side: top;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>Poetryのメリット・デメリット</caption>
+        <thead>
+            <tr>
+                <th>カテゴリ</th>
+                <th>内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>メリット</td>
+                <td>
+                    <ul>
+                        <li>依存関係の管理が簡単で、明確なロックファイル（poetry.lock）により再現性が高い。</li>
+                        <li>仮想環境を自動で作成・管理でき、プロジェクトごとの環境分離が容易。</li>
+                        <li>PyPIへのパッケージ公開が簡単で、ビルドと公開の一元管理が可能。</li>
+                        <li>pyproject.toml でプロジェクト設定を統一管理できる。</li>
+                        <li>Pythonのバージョン指定が可能で、互換性のあるパッケージを自動解決。</li>
+                        <li>CLIが直感的で使いやすく、初心者でも扱いやすい。</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>デメリット</td>
+                <td>
+                    <ul>
+                        <li>古いプロジェクトやpipenv、virtualenvと混在すると競合する場合がある。</li>
+                        <li>依存関係の解決に時間がかかることがある。</li>
+                        <li>特定のパッケージで互換性問題が起きる場合がある。</li>
+                        <li>大規模プロジェクトではロックファイルの管理が複雑になることがある。</li>
+                        <li>Poetry自体の学習コストが必要（従来のpipやrequirements.txtと異なるため）。</li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
